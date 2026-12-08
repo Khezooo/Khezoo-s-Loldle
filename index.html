@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoLGUESSER // Khezoo Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Hextech Background Orbs -->
+  <div class="bg-glow glow-blue"></div>
+  <div class="bg-glow glow-gold"></div>
+
+  <header>
+    <div class="top-bar">
+      <div class="stat-pill">🔥 Streak: <span id="streak-count">0</span></div>
+      <div class="stat-pill">🏆 Wins: <span id="wins-count">0</span></div>
+      <button id="sound-toggle" class="icon-btn" title="Toggle Sound">🔊</button>
+    </div>
+
+    <h1>Khezoo's <span>LoLdle</span></h1>
+    <p class="subtitle">DECODE THE CHAMPION OF RUNETERRA</p>
+
+    <!-- Game Mode Controls -->
+    <div class="mode-bar">
+      <button id="mode-daily" class="mode-btn active">
+  <span id="daily-calendar-icon">📅</span>
+  <svg id="daily-lock-icon" class="lock-svg hidden" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zm-7-2a2 2 0 1 1 4 0v2h-4V7zm3 7.73V17h-2v-2.27a2 2 0 1 1 2 0z"/>
+  </svg>
+  <span id="daily-btn-label">Daily Puzzle</span>
+  <span id="daily-timer" class="daily-timer hidden"></span>
+</button>
+      <button id="mode-endless" class="mode-btn">♾️ Endless Mode</button>
+      <button id="mode-fog" class="mode-btn fog-btn" title="Hides which specific tiles match—only shows total matches per row!">🌫️ Fog of War: OFF</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Search Bar with Champion Portraits -->
+    <div class="search-container" id="search-box">
+      <div class="input-wrapper">
+        <input type="text" id="champ-input" placeholder="Search 173 champions..." autocomplete="off" />
+        <span class="guess-badge" id="guess-counter">Guesses: 0</span>
+      </div>
+      <ul id="suggestions" class="suggestions-list"></ul>
+    </div>
+
+    <!-- Progressive Hints Bar -->
+    <div class="hint-panel">
+      <button id="hint-items-btn" class="hint-btn" disabled>🔒 Core Items (3 Guesses)</button>
+      <button id="hint-region-btn" class="hint-btn" disabled>🔒 Region Clue (5 Guesses)</button>
+      <button id="give-up-btn" class="hint-btn danger-btn">🏳️ Surrender</button>
+    </div>
+    <div id="hint-display" class="hint-box hidden"></div>
+
+    <!-- Results Grid -->
+    <div class="grid-wrapper">
+      <div class="grid-header">
+        <div>Champion</div>
+        <div>Gender</div>
+        <div>Position</div>
+        <div>Species</div>
+        <div>Resource</div>
+        <div>Range</div>
+        <div>Region</div>
+        <div>Release</div>
+      </div>
+      <div id="guesses-container"></div>
+    </div>
+  </main>
+
+  <!-- Victory / Game Over Modal -->
+  <div id="result-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="hextech-crest" id="modal-status">VICTORY</div>
+      <img id="modal-champ-img" src="" alt="Champion Portrait" />
+      <h2 id="modal-champ-name">Ahri</h2>
+      <p id="modal-summary">Solved in 4 guesses!</p>
+      <div class="modal-actions">
+        <button id="share-btn" class="primary-btn">📋 Share Result</button>
+        <button id="play-again-btn" class="secondary-btn">⚔️ Next Champion</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <script src="champions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
